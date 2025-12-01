@@ -1,4 +1,12 @@
-DROP PROCEDURE IF EXISTS sp_enroll_insert 
+USE hcmut_tutor;
+
+DELIMITER $$
+
+/* =====================================
+   sp_enroll_insert
+   ===================================== */
+
+DROP PROCEDURE IF EXISTS sp_enroll_insert $$
 CREATE PROCEDURE sp_enroll_insert(
     IN p_mentorID VARCHAR(50),
     IN p_Subject_name VARCHAR(255),
@@ -9,19 +17,23 @@ CREATE PROCEDURE sp_enroll_insert(
 )
 BEGIN
     IF p_begin_session > p_end_session THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Tiết bắt đầu phải nhỏ hơn hoặc bằng tiết kết thúc.';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi: Tiết bắt đầu phải nhỏ hơn hoặc bằng tiết kết thúc.';
     END IF;
+
     INSERT INTO enroll (
         mentorID, Subject_name, begin_session, end_session, location, day
     ) VALUES (
         p_mentorID, p_Subject_name, p_begin_session, p_end_session, p_location, p_day
     );
-END
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS sp_enroll_update 
+/* =====================================
+   sp_enroll_update
+   ===================================== */
 
+DROP PROCEDURE IF EXISTS sp_enroll_update $$
 CREATE PROCEDURE sp_enroll_update(
     IN p_enrollID INT,
     IN p_Subject_name VARCHAR(255),
@@ -32,12 +44,15 @@ CREATE PROCEDURE sp_enroll_update(
 )
 BEGIN
     IF p_begin_session > p_end_session THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Tiết bắt đầu phải nhỏ hơn hoặc bằng tiết kết thúc.';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi: Tiết bắt đầu phải nhỏ hơn hoặc bằng tiết kết thúc.';
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM enroll WHERE enrollID = p_enrollID) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Không tìm thấy ID đăng ký để cập nhật.';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi: Không tìm thấy ID đăng ký để cập nhật.';
     END IF;
+
     UPDATE enroll
     SET 
         Subject_name = p_Subject_name,
@@ -53,47 +68,57 @@ BEGIN
     ELSE
          SELECT 'Update successful' AS status_message;
     END IF;
+END $$
 
-END
 
-----------------------------------------------------
+/* =====================================
+   sp_enroll_delete
+   ===================================== */
 
-DROP PROCEDURE IF EXISTS sp_enroll_delete 
+DROP PROCEDURE IF EXISTS sp_enroll_delete $$
 CREATE PROCEDURE sp_enroll_delete(
     IN p_enrollID INT
 )
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM enroll WHERE enrollID = p_enrollID) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Không tìm thấy ID đăng ký để xóa.';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi: Không tìm thấy ID đăng ký để xóa.';
     END IF;
 
     DELETE FROM enroll
     WHERE enrollID = p_enrollID;
+END $$
 
-END
 
-----------------------------------------------------
+/* =====================================
+   sp_search_subject_by_name
+   (sửa: dùng biến local, không SET tham số IN)
+   ===================================== */
 
-DROP PROCEDURE IF EXISTS sp_search_subject_by_name 
+DROP PROCEDURE IF EXISTS sp_search_subject_by_name $$
 CREATE PROCEDURE sp_search_subject_by_name(
     IN p_Subject_name VARCHAR(255)
 )
 BEGIN
-    SET p_Subject_name = TRIM(p_Subject_name);
-    
-    SELECT 
-        DISTINCT Subject_name 
+    DECLARE v_Subject_name VARCHAR(255);
+
+    SET v_Subject_name = TRIM(p_Subject_name);
+
+    SELECT DISTINCT
+        Subject_name 
     FROM 
         subject 
     WHERE 
-        (p_Subject_name IS NULL OR p_Subject_name = '')
-        OR 
-        Subject_name = p_Subject_name COLLATE utf8mb4_0900_ai_ci;
-END
+        (v_Subject_name IS NULL OR v_Subject_name = '')
+        OR Subject_name = v_Subject_name COLLATE utf8mb4_0900_ai_ci;
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS usp_UpsertFeedbackTutor 
+/* =====================================
+   usp_UpsertFeedbackTutor
+   ===================================== */
+
+DROP PROCEDURE IF EXISTS usp_UpsertFeedbackTutor $$
 CREATE PROCEDURE usp_UpsertFeedbackTutor(
     IN p_mentorID VARCHAR(50),
     IN p_menteeID VARCHAR(50),
@@ -105,11 +130,14 @@ BEGIN
     ON DUPLICATE KEY UPDATE
         Context = p_Context,
         Date = CURRENT_TIMESTAMP(); 
-END
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS usp_GetMyClassesByMenteeID 
+/* =====================================
+   usp_GetMyClassesByMenteeID
+   ===================================== */
+
+DROP PROCEDURE IF EXISTS usp_GetMyClassesByMenteeID $$
 CREATE PROCEDURE usp_GetMyClassesByMenteeID(
     IN p_menteeID VARCHAR(50) 
 )
@@ -125,11 +153,14 @@ BEGIN
         user u ON tp.mentorID = u.UserID
     WHERE 
         ml.menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci;
-END
-CALL usp_GetMyClassesByMenteeID('2310355')
-----------------------------------------------------
+END $$
 
-DROP PROCEDURE IF EXISTS usp_GetAllFeedbackByMentor
+
+/* =====================================
+   usp_GetAllFeedbackByMentor
+   ===================================== */
+
+DROP PROCEDURE IF EXISTS usp_GetAllFeedbackByMentor $$
 CREATE PROCEDURE usp_GetAllFeedbackByMentor(
     IN p_mentorID VARCHAR(50) 
 )
@@ -145,11 +176,14 @@ BEGIN
         ft.mentorID = p_mentorID COLLATE utf8mb4_0900_ai_ci
     ORDER BY 
         ft.Date DESC;            
-END
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS usp_DeleteFeedbackTutor 
+/* =====================================
+   usp_DeleteFeedbackTutor
+   ===================================== */
+
+DROP PROCEDURE IF EXISTS usp_DeleteFeedbackTutor $$
 CREATE PROCEDURE usp_DeleteFeedbackTutor(
     IN p_mentorID VARCHAR(50),
     IN p_menteeID VARCHAR(50)
@@ -158,19 +192,24 @@ BEGIN
     IF EXISTS (
         SELECT 1 
         FROM feedback_tutor 
-        WHERE mentorID = p_mentorID COLLATE utf8mb4_0900_ai_ci AND menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci
+        WHERE mentorID = p_mentorID COLLATE utf8mb4_0900_ai_ci
+          AND menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci
     ) THEN
         DELETE FROM feedback_tutor
         WHERE mentorID = p_mentorID COLLATE utf8mb4_0900_ai_ci
           AND menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci;
     ELSE
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Không tìm thấy feedback cần xóa';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi: Không tìm thấy feedback cần xóa';
     END IF;
-END
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS usp_DangKyLopHocMentee 
+/* =====================================
+   usp_DangKyLopHocMentee
+   ===================================== */
+
+DROP PROCEDURE IF EXISTS usp_DangKyLopHocMentee $$
 CREATE PROCEDURE usp_DangKyLopHocMentee(
     IN p_pairID INT,
     IN p_menteeID VARCHAR(50)
@@ -193,7 +232,8 @@ BEGIN
         pairID = p_pairID;
 
     IF v_new_subject_name IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Lớp học không tồn tại.';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi: Lớp học không tồn tại.';
     END IF;
     
     SELECT 
@@ -224,23 +264,26 @@ BEGIN
         AND NOT (tp.end_session < v_new_begin_session OR tp.begin_session > v_new_end_session);
 
     IF v_conflict_count > 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Trùng lịch học với lớp khác!';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi: Trùng lịch học với lớp khác!';
     END IF;
 
     IF v_old_pairID IS NOT NULL THEN
         DELETE FROM mentee_list 
-        WHERE menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci AND pairID = v_old_pairID; 
+        WHERE menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci
+          AND pairID = v_old_pairID; 
     END IF;
 
     INSERT INTO mentee_list(pairID, menteeID) 
     VALUES (p_pairID, p_menteeID);
-    
-END
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS sp_count_mentee_per_class;
+/* =====================================
+   sp_count_mentee_per_class
+   ===================================== */
 
+DROP PROCEDURE IF EXISTS sp_count_mentee_per_class $$
 CREATE PROCEDURE sp_count_mentee_per_class(
     IN p_subject_name VARCHAR(255)
 )
@@ -256,15 +299,14 @@ BEGIN
     GROUP BY tp.Subject_name, tp.pairID, tp.mentorID
     HAVING total_mentees > 0
     ORDER BY tp.Subject_name ASC, total_mentees DESC;
-END
+END $$
 
-CALL sp_count_mentee_per_class('vat li 1');
 
-SELECT * FROM tutor_pair
+/* =====================================
+   sp_select_tutor_pair_by_subject
+   ===================================== */
 
-----------------------------------------------------
-
-DROP PROCEDURE IF EXISTS sp_select_tutor_pair_by_subject 
+DROP PROCEDURE IF EXISTS sp_select_tutor_pair_by_subject $$
 CREATE PROCEDURE sp_select_tutor_pair_by_subject(
     IN p_Subject_name VARCHAR(255)
 )
@@ -281,15 +323,14 @@ BEGIN
         tp.Subject_name = p_Subject_name COLLATE utf8mb4_0900_ai_ci
     ORDER BY 
         tp.pairID ASC;
-END
+END $$
 
-CALL sp_select_tutor_pair_by_subject('Giai tich 1')
 
-SELECT * FROM tutor_pair
+/* =====================================
+   sp_check_mentee_enrollment
+   ===================================== */
 
-----------------------------------------------------
-
-DROP PROCEDURE IF EXISTS sp_check_mentee_enrollment 
+DROP PROCEDURE IF EXISTS sp_check_mentee_enrollment $$
 CREATE PROCEDURE sp_check_mentee_enrollment(
     IN p_menteeID VARCHAR(50),
     IN p_Subject_name VARCHAR(255)
@@ -309,12 +350,14 @@ BEGIN
         AND ml.menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci
     ORDER BY 
         ml.pairID ASC;
-END
-CALL sp_check_mentee_enrollment('2310355', 'giai tich 1')
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS usp_LayMentorTheoMentee 
+/* =====================================
+   usp_LayMentorTheoMentee
+   ===================================== */
+
+DROP PROCEDURE IF EXISTS usp_LayMentorTheoMentee $$
 CREATE PROCEDURE usp_LayMentorTheoMentee(
     IN p_menteeID VARCHAR(50) 
 )
@@ -332,18 +375,18 @@ BEGIN
         ml.menteeID = p_menteeID COLLATE utf8mb4_0900_ai_ci
     ORDER BY
         u.FullName ASC;
-END
-CALL usp_LayMentorTheoMentee('2310355')
+END $$
 
-----------------------------------------------------
 
-DROP PROCEDURE IF EXISTS sp_browse_enrollment_classes 
+/* =====================================
+   sp_browse_enrollment_classes
+   ===================================== */
 
+DROP PROCEDURE IF EXISTS sp_browse_enrollment_classes $$
 CREATE PROCEDURE sp_browse_enrollment_classes(
     IN p_status VARCHAR(50)
 )
 BEGIN
-    -- Kiểm tra logic: Nếu 'all' lấy hết, ngược lại lọc theo status
     IF p_status = 'all' THEN
         SELECT
             e.*,
@@ -379,9 +422,6 @@ BEGIN
         ORDER BY 
             e.enrollID DESC;
     END IF;
-END
+END $$
 
-CALL sp_browse_enrollment_classes('accepted')
-CALL sp_browse_enrollment_classes('denied')
-CALL sp_browse_enrollment_classes('all')
-CALL sp_browse_enrollment_classes('waiting')
+DELIMITER ;

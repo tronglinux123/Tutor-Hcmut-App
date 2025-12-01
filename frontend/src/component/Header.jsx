@@ -9,7 +9,7 @@ const BACKEND_URL = 'http://localhost:5000';
 
 const storage = localStorage;   
 
-function Header() {
+function Header({ onToggleSidebar }) {
     const storage_id = localStorage.getItem('id');
     const storage_userRole = localStorage.getItem('userRole');
     const [open, setOpen] = useState(false);
@@ -378,17 +378,28 @@ function Header() {
             </div>
             )}
             <header className="header">
-                <div className="block1">
-                    <div className="menu">
-                        <div className="sen"></div>
-                        <div className="sen"></div>
-                        <div className="sen"></div>
-                    </div>
-                    <div className="logo">
-                        <NavLink to='/'><img src={logoimg} alt="logobk" className="logo_Bk"/></NavLink>
-                        <h1 className="tutor">TUTOR</h1>
-                    </div>
-                </div>
+    <div className="block1">
+        {/* ✅ thêm onClick + role + tabIndex */}
+        <div
+            className="menu"
+            onClick={onToggleSidebar}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    onToggleSidebar && onToggleSidebar();
+                }
+            }}
+        >
+            <div className="sen"></div>
+            <div className="sen"></div>
+            <div className="sen"></div>
+        </div>
+        <div className="logo">
+            <NavLink to='/'><img src={logoimg} alt="logobk" className="logo_Bk"/></NavLink>
+            <h1 className="tutor">TUTOR</h1>
+        </div>
+    </div>
                 <div className="block2">
                     {/* <NavLink to='/dangkymentor'>
                         <button className="DKMentor">

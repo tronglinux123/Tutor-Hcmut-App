@@ -4,6 +4,11 @@
     grid-template-columns: 260px 1fr; 
 }
 
+/* ✅ layout khi sidebar thu gọn */
+.main-layout.main-layout--collapsed {
+    grid-template-columns: 80px 1fr;
+}
+
 .content {
     padding: 20px; 
     overflow-y: auto; 
@@ -17,6 +22,13 @@
     border-bottom-right-radius: 10px;
 }
 
+/* ✅ sidebar thu gọn: hẹp lại */
+.sidebar.sidebar--collapsed {
+    width: 80px;          /* để grid ăn theo, không bắt buộc nhưng giúp rõ ràng */
+    min-width: 80px;
+    padding: 20px 0;
+}
+
 .sidebar ul {
     list-style: none; 
     padding: 0;
@@ -28,14 +40,13 @@
     align-items: center;
     padding: 10px 20px; 
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.1s ease;
     border-radius: 15px;
     margin-bottom: 15px; 
     position: relative; 
     width: 200px;
     margin-left: 9px;
 }
-
 
 .menu-name {
     color: white; 
@@ -57,7 +68,8 @@
     color: #3B61CB; 
 }
 
-.sidebar-icon-default, .sidebar-icon-hover {
+.sidebar-icon-default,
+.sidebar-icon-hover {
     width: 30px;   
     height: 30px;
     margin-right: 10px;
@@ -82,4 +94,41 @@
 .sidebar-item:hover .sidebar-icon-hover,
 .sidebar-item.active .sidebar-icon-hover {
     opacity: 1; 
+}
+
+/* ============================= */
+/*   TRẠNG THÁI THU GỌN SIDEBAR  */
+/* ============================= */
+
+/* Ẩn text, chỉ còn icon */
+.sidebar.sidebar--collapsed .menu-name {
+    display: none;
+}
+
+/* Item thu nhỏ, icon nằm giữa */
+.sidebar.sidebar--collapsed .sidebar-item {
+    width: 52px;
+    margin-left: 14px;
+    padding: 10px 0;
+    justify-content: center;
+}
+
+/* Icon không cần margin-right khi thu gọn */
+.sidebar.sidebar--collapsed .sidebar-icon-default,
+.sidebar.sidebar--collapsed .sidebar-icon-hover {
+    margin-right: 0;
+}
+
+/* Điều chỉnh vị trí icon hover trong trạng thái thu gọn */
+.sidebar.sidebar--collapsed .sidebar-icon-hover {
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Khi hover trong trạng thái thu gọn vẫn giữ màu chủ đạo */
+.sidebar.sidebar--collapsed .sidebar-item:hover,
+.sidebar.sidebar--collapsed .sidebar-item.active {
+    background-color: #ffffff;
+    width: 52px;
+    margin-left: 14px;
 }

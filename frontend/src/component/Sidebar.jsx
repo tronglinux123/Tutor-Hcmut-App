@@ -35,20 +35,24 @@ const sidebarItemss = {
   ]
 };  
 
-function Sidebar() {
+// ✅ thêm prop collapsed, mặc định = false
+function Sidebar({ collapsed = false }) {
   const role = localStorage.getItem('userRole') || 'guest';
   const sidebarItems = sidebarItemss[role] || [];
+
   return (
-    <aside className="sidebar">
+    // ✅ thêm class sidebar--collapsed khi thu gọn
+    <aside className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''}`}>
       <nav>
         <ul>
           {sidebarItems.map((item) => (
             <li key={item.id}>
-            <NavLink 
-              to={item.path} 
-              className={({isActive})=>`sidebar-item ${isActive ? 'active' : ''}`
-              }
-            >
+              <NavLink 
+                to={item.path} 
+                className={({isActive}) =>
+                  `sidebar-item ${isActive ? 'active' : ''}`
+                }
+              >
                 <img
                   src={item.icon}
                   alt={item.name}
@@ -60,7 +64,7 @@ function Sidebar() {
                   className='sidebar-icon-hover'
                 />
                 <span className='menu-name'>{item.name}</span>
-            </NavLink>
+              </NavLink>
             </li>
           ))}
         </ul>

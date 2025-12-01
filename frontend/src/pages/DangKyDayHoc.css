@@ -1,114 +1,229 @@
+/* ====== KHUNG FORM CHÍNH ====== */
 .tongdk {
-    /* background-color: aqua; */
-    width: 100%;
-    height: 400px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+  padding: 0 32px;
+  box-sizing: border-box;
 }
 
+/* ====== TIÊU ĐỀ ====== */
 .cuastrong {
-    /* background-color: aqua; */
-    /* box-shadow: 4px 6px 12px 0 rgba(0, 0, 0, 0.2); */
-    margin-top: 20px;
-    color: #FFFFFF;
-    font-size: 30px;
-    display: flex;
-    justify-content: center;
-    text-shadow: 
-        -1px -1px 0 #000, /* Viền trên trái */
-        1px -1px 0 #000,  /* Viền trên phải */
-        -1px 1px 0 #000,  /* Viền dưới trái */
-        1px 1px 0 #000;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  font-size: 30px;
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
 }
 
 .cuar {
-    box-shadow: 4px 6px 12px 0 rgba(0, 0, 0, 0.2);
-    background-color: #0071e9;
-    padding: 10px;
-    padding-left: 30px;
-    padding-right: 30px;
-    border-radius: 10px;
+  background-color: #0071e9;
+  padding: 10px 32px;
+  border-radius: 999px;
+  box-shadow: 4px 6px 12px 0 rgba(0, 0, 0, 0.25);
 }
 
+/* ====== THẺ ĐĂNG KÝ (MÀU XANH) ====== */
 .DangKyDayHoc {
-    width:80%;
-    display: flex;
-    justify-content: center;
-    background-color: #3B61CB;
-    border-radius: 10px;
+  width: 80%;
+  margin: 30px auto;            /* căn giữa form trong khối xanh */
+  padding: 32px 40px;
+  background-color: #3B61CB;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* nội dung bên trong bám theo giữa */
+  box-sizing: border-box;
 }
 
-.when_input, .basyou_input, .session_input, .subject_input {
-    margin: 50px;
-    box-shadow: 4px 6px 12px 0 rgba(0, 0, 0, 0.2);
+/* ====== CHIA 2 HÀNG INPUT ====== */
+.table1,
+.tablle2 {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 24px auto; /* căn giữa + tạo khoảng cách giữa 2 hàng */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* mỗi hàng 2 ô */
+  gap: 32px; /* khoảng cách giữa các ô */
 }
 
-.when_input, .subject_input {
-    background-color: white;
-    color: black;
-    width: 500px;
-    height: 60px;
-    border: 1px solid black;
-    border-radius: 5px;
-}
-
-.basyou_input {
-    background-color: white;
-    color: black;
-    width: 496px;
-    height: 56px;
-    border: 1px solid black;
-    border-radius: 5px;
-}
-
+/* nhóm fullsession chứa tiết bắt đầu / kết thúc */
 .fullsession {
-    display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
+/* ====== NHÓM TRƯỜNG ====== */
+.subject,
+.basyou,
+.when,
+.session-begin,
+.session-end {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #e5ecff;
+  width: 100%;
+}
+
+/* ====== INPUT / SELECT CHUNG ====== */
+.subject_input,
+.basyou_input,
+.session_input,
+.session_inputt
+ {
+  width: 100%;
+  height: 50px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+  margin: 0; /* bỏ margin 50px cũ */
+}
+
+.when_input {
+  width: 105%;
+  height: 50px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+  margin: 0; /* bỏ margin 50px cũ */
+}
+
+.basyou_input::placeholder {
+  color: #64748b;
+}
+
+.subject_input:focus,
+.basyou_input:focus,
+.session_input:focus,
+.session_inputt:focus,
+.when_input:focus {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(59, 97, 203, 0.4);
+  transform: translateY(-1px);
+}
+
+/* giữ riêng chiều rộng cho 2 ô tiết nếu muốn nhỏ hơn */
+.session_input,
 .session_inputt {
-    margin-top: 50px;
-    box-shadow: 4px 6px 12px 0 rgba(0, 0, 0, 0.2);
+  /* dùng full width trong grid nên không cần width cứng nữa */
 }
 
-.session_input, .session_inputt {
-    background-color: white;
-    color: black;
-    width: 245px;
-    height: 60px;
-    border: 1px solid black;
-    border-radius: 5px;
-    margin-right: 10px;
-}
-
+/* ====== HÀNG NÚT ====== */
 .fullbutton {
-    display: flex;
-    justify-content: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 28px;
+  padding: 0 32px 24px;
+  box-sizing: border-box;
 }
 
+/* NavLink Cancel */
 .out_button {
-    margin-right: 100px;
-    background-color: brown;
-    border-radius: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: brown;
 }
 
+/* nút Đăng ký */
 .submitdayhoc {
-    background-color: #3B61CB;
+  background-color: #3b61cb;
 }
 
-.out_button, .submitdayhoc {
-    width: 500px;
-    margin-top: 50px;
-    height: 60px;
-    box-shadow: 4px 6px 12px 0 rgba(0, 0, 0, 0.2);
-    transition: transform 0.1s ease;
+/* style chung cho 2 nút */
+.out_button,
+.submitdayhoc {
+  flex: 1;
+  max-width: 420px;
+  height: 52px;
+  border-radius: 10px;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 4px 6px 12px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
-.submitdayhoc:hover, .out_button:hover {
-    transform: scale(0.95);
-    color: white;
+.out_button:hover,
+.submitdayhoc:hover {
+  transform: translateY(1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+}
+
+.out_button:active,
+.submitdayhoc:active {
+  transform: translateY(2px) scale(0.99);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ====== RESPONSIVE NHẸ ====== */
+@media (max-width: 1024px) {
+  .DangKyDayHoc {
+  margin: 0 auto;           /* giúp toàn khối căn giữa */
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* căn giữa nội dung */
+  }
+
+  .table1,
+  .tablle2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  justify-items: center;     /* CHÍNH LÀ DÒNG CẦN CÓ */
+  }
+
+  .fullsession {
+    grid-template-columns: 1fr;
+  }
+
+  .fullbutton {
+    flex-direction: column;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .tongdk {
+    padding: 0 16px;
+  }
+
+  .fullbutton {
+    padding: 0 16px 20px;
+  }
+
+  .cuar {
+    font-size: 22px;
+    padding: 8px 22px;
+  }
 }
