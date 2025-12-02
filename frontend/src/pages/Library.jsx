@@ -53,25 +53,32 @@ function Library() {
       <div className="library-grid">
         {files.map((f) => (
           <div key={f.DocID} className="library-item">
-            <div className="library-file-icon">📄</div>
+            <div className="library-item-header">
+              <div className="library-file-icon">📄</div>
+              <div className="library-subject-badge">{f.Subject_name}</div>
+            </div>
+            
             <div className="library-file-info">
-              <div className="library-file-name">{f.FileName}</div>
-              <div className="library-file-subject">
-                Môn: <strong>{f.Subject_name}</strong>
-              </div>
+              <h3 className="library-file-name">{f.FileName}</h3>
               {f.UploadedAt && (
                 <div className="library-file-time">
-                  Cập nhật: {new Date(f.UploadedAt).toLocaleString('vi-VN')}
+                  <span className="time-icon">🕐</span>
+                  {new Date(f.UploadedAt).toLocaleDateString('vi-VN', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })}
                 </div>
               )}
             </div>
+
             <a
               href={f.FileUrl}
               className="library-download"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Tải xuống
+              Truy cập tài liệu
             </a>
           </div>
         ))}
