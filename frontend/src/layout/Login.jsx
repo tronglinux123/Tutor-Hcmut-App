@@ -179,7 +179,16 @@ function Login() {
     setMovementor(!movementor);
     if (move){setMove(!move)}
   }
-  
+  useEffect(() => {
+    if (job === '' || job === 'giang_vien'){
+      setYearstudy('');
+      setGpa('');
+    }
+    else if (job === 'nghien_cuu_sinh' || job === 'sinh_vien_sau_dh') {
+      setYearstudy('');
+    }
+  },[job])
+
   const [visible, setVisible] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -462,31 +471,36 @@ function Login() {
                 <option value='sinh_vien_sau_dh'>Sinh viên sau đại học</option>
               </select>
             </div>
-            <div className='yearstudy'>
-              <img src={yearstudyimg} alt='' className='phone_img' />
-              <select
-                value={yearstudy}
-                onChange={(e) => setYearstudy(e.target.value)}
-                className='yearstudy_input'
-                required
-              >
-                <option value=''>Năm học (Null nếu không là sinh viên)</option>
-                <option value='none'>Null</option>
-                <option value='nam_2'>Năm 2</option>
-                <option value='nam_3'>Năm 3</option>
-                <option value='nam_4'>Năm 4</option>
-              </select>
-            </div>
-            <div className='gpa'>
-              <img src={gpaimg} alt='' className='phone_img' />
-              <input 
-                type='text'
-                placeholder='Nhập Gpa... (để trống nếu không là sinh viên'
-                value={gpa}
-                onChange={(e) => setGpa(e.target.value)}
-                className='gpa_input'
-              />
-            </div>
+            {job==='sinh_vien' && (
+              <div className='yearstudy'>
+                <img src={yearstudyimg} alt='' className='phone_img' />
+                <select
+                  value={yearstudy}
+                  onChange={(e) => setYearstudy(e.target.value)}
+                  className='yearstudy_input'
+                  required
+                >
+                  <option value=''>Năm học</option>
+                  <option value='nam_2'>Năm 2</option>
+                  <option value='nam_3'>Năm 3</option>
+                  <option value='nam_4'>Năm 4</option>
+                </select>
+              </div>
+            )}
+            {job!=='giang_vien' && job!=='' &&(
+              <div className='gpa'>
+                <img src={gpaimg} alt='' className='phone_img' />
+                <input 
+                  type='text'
+                  placeholder='Nhập Gpa...'
+                  value={gpa}
+                  onChange={(e) => setGpa(e.target.value)}
+                  className='gpa_input'
+                  required
+                />
+              </div>
+            )}
+            
 
             {/* <div className='errorr'>
               {error && <p style={{ color: 'red', marginTop: '4px' }}>{error}</p>}

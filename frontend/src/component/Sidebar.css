@@ -1,7 +1,12 @@
 .main-layout {
     height: calc(100vh - 60px); 
     display: grid;
-    grid-template-columns: 260px 1fr; 
+    grid-template-columns: 260px 1fr;
+    transition: grid-template-columns 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-layout.main-layout--collapsed {
+    grid-template-columns: 80px 1fr;
 }
 
 .content {
@@ -15,6 +20,16 @@
     padding: 20px 0; 
     border-top-right-radius: 10px; 
     border-bottom-right-radius: 10px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                min-width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.sidebar.sidebar--collapsed {
+    width: 80px;
+    min-width: 80px;
+    padding: 20px 0;
 }
 
 .sidebar ul {
@@ -28,28 +43,31 @@
     align-items: center;
     padding: 10px 20px; 
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border-radius: 15px;
     margin-bottom: 15px; 
     position: relative; 
     width: 200px;
     margin-left: 9px;
+    overflow: hidden;
+    text-decoration: none;
+    justify-content: flex-start;
 }
-
 
 .menu-name {
     color: white; 
     text-decoration: none; 
     font-weight: 600; 
-    z-index: 10; 
+    z-index: 10;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
 }
 
 .sidebar-item:hover,
 .sidebar-item.active {
     background-color: #ffffff; 
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.445);
-    width: 200px;
-    margin-left: 9px;
 }
 
 .sidebar-item:hover .menu-name,
@@ -57,13 +75,16 @@
     color: #3B61CB; 
 }
 
-.sidebar-icon-default, .sidebar-icon-hover {
+.sidebar-icon-default,
+.sidebar-icon-hover {
     width: 30px;   
     height: 30px;
     margin-right: 10px;
     object-fit: contain;
-    transition: opacity 0.3s;
-    flex-shrink: 0; 
+    transition: opacity 0.3s, margin-right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    display: block;
+    position: relative;
 }
 
 .sidebar-icon-hover {
@@ -71,7 +92,8 @@
     top: 50%;
     left: 20px; 
     transform: translateY(-50%);
-    opacity: 0; 
+    opacity: 0;
+    margin-right: 0;
 }
 
 .sidebar-item:hover .sidebar-icon-default,
@@ -82,4 +104,40 @@
 .sidebar-item:hover .sidebar-icon-hover,
 .sidebar-item.active .sidebar-icon-hover {
     opacity: 1; 
+}
+
+/* ============================= */
+/*   TRẠNG THÁI THU GỌN SIDEBAR  */
+/* ============================= */
+
+.sidebar.sidebar--collapsed .menu-name {
+    opacity: 0;
+    transform: translateX(-10px);
+    pointer-events: none;
+    visibility: hidden;
+.sidebar.sidebar--collapsed .sidebar-item {
+    width: 60px;
+    margin-left: 10px;
+    padding: 10px;
+    justify-content: center;
+}
+
+.sidebar.sidebar--collapsed .sidebar-item:hover,
+.sidebar.sidebar--collapsed .sidebar-item.active {
+    background-color: #ffffff;
+    width: 60px;
+}
+
+.sidebar.sidebar--collapsed .sidebar-icon-default {
+    margin-right: 0;
+    position: static;
+}
+
+.sidebar.sidebar--collapsed .sidebar-icon-hover {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-right: 0;
+}   left: 50%;
+    transform: translate(-50%, -50%);
 }

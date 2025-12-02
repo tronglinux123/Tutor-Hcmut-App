@@ -149,13 +149,12 @@ function Browse_mentor() {
           </select>
         </div>
         <div className='title'>
-          <h1 className='hi'>ID</h1>
-          <h1 className='hi'>Họ và Tên</h1>
-          <div className='space'>
-            <h1 className='hi'>Đang chờ</h1>
-            <h1 className='hi'>Đã duyệt</h1>
-            <h1 className='hi'>Từ chối</h1>
-          </div>
+          <h1 className='idhi'>ID</h1>
+          <h1 className='namehi'>Họ và Tên</h1>
+          <h1 className='hidangcho'>Đang chờ</h1>
+          <h1 className='hiduyet'>Duyệt</h1>
+          <h1 className='hituchoi'>Từ chối</h1>
+          
         </div>
         <div className='tutorMagnet'>
           {appliCations.map((apply) => (

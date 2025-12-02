@@ -1,0 +1,33 @@
+Mỗi table hoặc procedure hoặc trigger thì thêm DELIMITER. Không gán full.
+VD:
+
+DROP TRIGGER IF EXISTS user_AFTER_INSERT;
+CREATE TRIGGER user_AFTER_INSERT AFTER INSERT ON `user` FOR EACH ROW BEGIN
+  IF NEW.Role = 'admin' THEN
+      INSERT INTO admin (adminID) VALUES (NEW.UserID);
+  ELSEIF NEW.Role = 'mentee' THEN
+      INSERT INTO mentee (menteeID) VALUES (NEW.UserID);
+  END IF;
+  IF EXISTS (SELECT 1 FROM tutor_application WHERE Email = NEW.Email AND status = 'denied') THEN
+      DELETE FROM `tutor_application`
+      WHERE `Email` = NEW.Email;
+  END IF;
+END;
+
+Sửa thành:
+
+DELIMITER $$
+DROP TRIGGER IF EXISTS user_AFTER_INSERT$$
+CREATE TRIGGER user_AFTER_INSERT AFTER INSERT ON `user` FOR EACH ROW
+BEGIN
+  IF NEW.Role = 'admin' THEN
+      INSERT INTO admin (adminID) VALUES (NEW.UserID);
+  ELSEIF NEW.Role = 'mentee' THEN
+      INSERT INTO mentee (menteeID) VALUES (NEW.UserID);
+  END IF;
+  IF EXISTS (SELECT 1 FROM tutor_application WHERE Email = NEW.Email AND status = 'denied') THEN
+      DELETE FROM `tutor_application`
+      WHERE `Email` = NEW.Email;
+  END IF;
+END$$
+DELIMITER ;

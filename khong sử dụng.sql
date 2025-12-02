@@ -515,6 +515,7 @@ CREATE TABLE `subject` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 SELECT * FROM subject
+INSERT INTO `faculty` VALUES (1,'Khoa học máy tính'),(2,'Khoa kỹ thuật máy tính');
 
 INSERT INTO `subject` VALUES (1,'Giải tích 1'),(1,'Vật lí 1'),(1,'Hệ điều hành'),(1,'Công nghệ phần mềm'),(1,'Mạng máy tính');
 INSERT INTO `subject` VALUES (2,'Giải tích 1'),(2,'Vật lí 1'),(2,'Thiết kế vi mạch'),(2,'Hệ thống nhúng'),(2,'Xử lý song song');
@@ -701,8 +702,8 @@ VALUES (
     '1990-01-01',
     'M',
     '0801111111',
-    'admin1@hcmut.edu.vn',
-    '$2b$10$sXTZE1aVfMyndf7ePHzroemNL4YlqmK8ig5TBsNPDofw9uyi/t.Li',
+    'admin@hcmut.edu.vn',
+    '$2b$10$.MKnottVxQB415usozsEbe/apFJG8Gu8Pt5YlSpdySxX/wMuR0XGK',
     'admin'
 )
 

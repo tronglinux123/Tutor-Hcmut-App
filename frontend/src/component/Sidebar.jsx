@@ -35,11 +35,11 @@ const sidebarItemss = {
   ]
 };  
 
-function Sidebar() {
+function Sidebar({ collapsed = false }) {
   const role = localStorage.getItem('userRole') || 'guest';
   const sidebarItems = sidebarItemss[role] || [];
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''}`}>
       <nav>
         <ul>
           {sidebarItems.map((item) => (
@@ -51,7 +51,7 @@ function Sidebar() {
             >
                 <img
                   src={item.icon}
-                  alt={item.name}
+                  alt={item.name  }
                   className='sidebar-icon-default'
                 />
                 <img

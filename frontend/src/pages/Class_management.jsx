@@ -143,7 +143,7 @@ function Class_management() {
                 <h1 className='name1'>Họ và Tên Mentor</h1>
                 <div className='spacee'>
                     <h1 className='hiii'>Đang chờ</h1>
-                    <h1 className='hiii'>Đã duyệt</h1>
+                    <h1 className='hiii'>Duyệt</h1>
                     <h1 className='hiii'>Từ chối</h1>
                 </div>
             </div>

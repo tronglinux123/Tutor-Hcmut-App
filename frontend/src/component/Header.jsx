@@ -9,7 +9,7 @@ const BACKEND_URL = 'http://localhost:5000';
 
 const storage = localStorage;   
 
-function Header() {
+function Header({ onToggleSidebar }) {
     const storage_id = localStorage.getItem('id');
     const storage_userRole = localStorage.getItem('userRole');
     const [open, setOpen] = useState(false);
@@ -217,6 +217,7 @@ function Header() {
             const response = await axios.post(`${BACKEND_URL}/api/MyMentor`,{
                 menteeID: storage_id
             });
+            console.log('hi')
             console.log(response.data.user)
             setMymentor(response.data.user);
         } catch(error) {
@@ -329,7 +330,7 @@ function Header() {
                 await Promise.all([
                     handleselectForUser(storage_id),
                     handleselectMenteeSche(storage_id),
-                    handleMyMentor(storage_id),
+                    handleMyMentor(storage_id)
                 ]);
             } else if (storage_userRole === 'mentor') {
                 await Promise.all([
@@ -378,7 +379,17 @@ function Header() {
             )}
             <header className="header">
                 <div className="block1">
-                    <div className="menu">
+                    <div
+                        className="menu"
+                        onClick={onToggleSidebar}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                onToggleSidebar && onToggleSidebar();
+                            }
+                        }}
+                    >
                         <div className="sen"></div>
                         <div className="sen"></div>
                         <div className="sen"></div>

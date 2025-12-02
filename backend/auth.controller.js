@@ -51,11 +51,69 @@ const generateUniqueUserID = async () => {
 
 // đăng ký
 exports.register = async (req, res) => {
-    const { name, email_dk, pass_dk, phone, gender, birthday } = req.body;
+    const { name, email_dk, pass_dk, gender, birthday } = req.body;
+    let { phone } = req.body;
     if (!name || !email_dk || !pass_dk || !phone || !gender || !birthday){
         return res.status(400).json({ message: "Vui lòng điền đủ"});
     }
+    if (!email_dk.endsWith('@hcmut.edu.vn')) {
+        return res.status(400).json({ 
+            message: 'Email phải có đuôi @hcmut.edu.vn để đăng ký'
+        });
+    }
+    const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+
+    if (!passwordRegex.test(pass_dk)) {
+        return res.status(400).json({
+            message: "Mật khẩu phải có ít nhất 8 ký tự, ít nhất 1 chữ in hoa, 1 ký tự đặc biệt"
+        });
+    }
+    phone = phone.trim();
+
+    if (!/^[0-9]+$/.test(phone)) {
+        return res.status(400).json({
+            message: "Số điện thoại chỉ được chứa chữ số (0–9), không được có ký tự khác."
+        });
+    }
+    const phoneRegex = /^\d{10,11}$/;
+    
+    if (!phoneRegex.test(phone)) {
+        return res.status(400).json({ 
+            message: "Số điện thoại không hợp lệ. Vui lòng nhập từ 10 đến 11 ký tự số."
+        });
+    }
+    const birthDate = new Date(birthday);
+    const today = new Date();
+
+    if (birthDate > today) {
+        return res.status(400).json({ 
+            message: "Ngày sinh không được lớn hơn ngày hiện tại." 
+        });
+    }
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    if (age < 18) {
+        return res.status(400).json({ 
+            message: "Bạn phải đủ 18 tuổi trở lên để đăng ký." 
+        });
+    }
     try {
+        const [ssoRows] = await pool.execute(
+            'SELECT * FROM data_sso WHERE Email = ? AND Status = ?',
+            [email_dk, 'active']
+        );
+
+        if (ssoRows.length === 0) {
+            return res.status(403).json({ 
+                message: 'Email không tồn tại trong hệ thống HCMUT hoặc đã bị vô hiệu hóa'
+            });
+        }
         const hashedPassword = await bcrypt.hash(pass_dk, saltRounds);
         const userId = await generateUniqueUserID();
         const SQL = 'INSERT INTO user (UserID, FullName, Email, Password, Phone, Gender, DateOfBirth, Role) VALUES (?,?,?,?,?,?,?,?)';
@@ -83,16 +141,92 @@ exports.register = async (req, res) => {
 
 // registermentor
 exports.registermentor = async (req, res) => {
-    const { name, email_dk, pass_dk, phone, gender, birthday, job, specialized, yearstudy, gpa } = req.body;
-    if (!name || !email_dk || !pass_dk || !phone || !gender || !birthday || !job || !specialized || !yearstudy || !gpa){
+    const { name, email_dk, pass_dk, gender, birthday, job, specialized } = req.body;
+    let { phone, gpa, yearstudy } = req.body;
+    if (!name || !email_dk || !pass_dk || !phone || !gender || !birthday || !job || !specialized ){
         return res.status(400).json({ message: "Vui lòng điền đủ"});
+    }
+    if (!email_dk.endsWith('@hcmut.edu.vn')) {
+        return res.status(400).json({ 
+            message: 'Email phải có đuôi @hcmut.edu.vn để đăng ký'
+        });
+    }
+    if (yearstudy === ''){
+        yearstudy = 'None';
+    }
+    const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+
+    if (!passwordRegex.test(pass_dk)) {
+        return res.status(400).json({
+            message: "Mật khẩu phải có ít nhất 8 ký tự, ít nhất 1 chữ in hoa, 1 ký tự đặc biệt"
+        });
     }
     if (gpa>4||gpa<0){
         return res.status(400).json({ 
             message: 'Điểm GPA không hợp lệ (0.00 đến 4.00)' 
         });
     }
+    const gpaNum = parseFloat(gpa);
+    if(gpa!==''){
+        if (isNaN(gpaNum)) {
+            return res.status(400).json({ message: "GPA phải là một số hợp lệ." });
+        }
+    
+        const gpaFormatRegex = /^\d+(\.\d{1,2})?$/;
+        
+        if (!gpaFormatRegex.test(gpa)) {
+            return res.status(400).json({ 
+                message: 'Điểm GPA không hợp lệ. Vui lòng nhập tối đa 2 chữ số sau dấu chấm' 
+            });
+        }
+    }
+    if (gpa===''){gpa = null}
+    phone = phone.trim();
+
+    if (!/^[0-9]+$/.test(phone)) {
+        return res.status(400).json({
+            message: "Số điện thoại chỉ được chứa chữ số (0–9), không được có ký tự khác."
+        });
+    }
+    const phoneRegex = /^\d{10,11}$/;
+    
+    if (!phoneRegex.test(phone)) {
+        return res.status(400).json({ 
+            message: "Số điện thoại không hợp lệ. Vui lòng nhập từ 10 đến 11 ký tự số."
+        });
+    }
+    const birthDate = new Date(birthday);
+    const today = new Date();
+
+    if (birthDate > today) {
+        return res.status(400).json({ 
+            message: "Ngày sinh không được lớn hơn ngày hiện tại." 
+        });
+    }
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    if (age < 18) {
+        return res.status(400).json({ 
+            message: "Bạn phải đủ 18 tuổi trở lên để đăng ký." 
+        });
+    }
     try {
+        const [ssoRows] = await pool.execute(
+            'SELECT * FROM data_sso WHERE Email = ? AND Status = ?',
+            [email_dk, 'active']
+        );
+
+        if (ssoRows.length === 0) {
+            return res.status(403).json({ 
+                message: 'Email không tồn tại trong hệ thống HCMUT hoặc đã bị vô hiệu hóa'
+            });
+        }
         console.log('hi')
         const hashedPassword = await bcrypt.hash(pass_dk, saltRounds);
         const userId = await generateUniqueApplicationID();

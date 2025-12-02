@@ -85,11 +85,11 @@ function DangKyDayHoc() {
       </div>
       )}
       <form onSubmit={handleSubmit}>
-        <div className="cuastrong">
+        {/* <div className="cuastrong">
           <div className="cuar">
             <strong>Đăng Ký Dạy Học</strong>
           </div>
-        </div>
+        </div> */}
         <div className="tongdk">
           <div className="DangKyDayHoc">
             <div className="table1">

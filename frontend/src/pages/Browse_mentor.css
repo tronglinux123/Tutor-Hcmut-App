@@ -36,7 +36,7 @@
 
 .title {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     width: 95%;
     height: 25px;
@@ -51,9 +51,25 @@
     align-items: center;    
 }
 
-.space .hi {
+.space {
     margin-left: 150px; 
 }
+/* .hi {
+    margin-left: 150px; 
+} */
+.idhi {
+    width: 375px;
+}
+.namehi {
+    width: 600px;
+}
+.hidangcho {
+    width: 230px;
+}
+.hiduyet {
+    width: 220px;
+}
+
 
 .apply {
     width: 100%;
