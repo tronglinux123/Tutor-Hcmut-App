@@ -55,7 +55,27 @@ exports.register = async (req, res) => {
     if (!name || !email_dk || !pass_dk || !phone || !gender || !birthday){
         return res.status(400).json({ message: "Vui lòng điền đủ"});
     }
+
+    // Kiểm tra email phải có đuôi @hcmut.edu.vn
+    if (!email_dk.endsWith('@hcmut.edu.vn')) {
+        return res.status(400).json({ 
+            message: 'Email phải có đuôi @hcmut.edu.vn để đăng ký'
+        });
+    }
+
     try {
+        // Kiểm tra email có trong hệ thống SSO không
+        const [ssoRows] = await pool.execute(
+            'SELECT * FROM data_sso WHERE Email = ? AND Status = ?',
+            [email_dk, 'active']
+        );
+
+        if (ssoRows.length === 0) {
+            return res.status(403).json({ 
+                message: 'Email không tồn tại trong hệ thống HCMUT hoặc đã bị vô hiệu hóa'
+            });
+        }
+
         const hashedPassword = await bcrypt.hash(pass_dk, saltRounds);
         const userId = await generateUniqueUserID();
         const SQL = 'INSERT INTO user (UserID, FullName, Email, Password, Phone, Gender, DateOfBirth, Role) VALUES (?,?,?,?,?,?,?,?)';
@@ -87,13 +107,53 @@ exports.registermentor = async (req, res) => {
     if (!name || !email_dk || !pass_dk || !phone || !gender || !birthday || !job || !specialized || !yearstudy || !gpa){
         return res.status(400).json({ message: "Vui lòng điền đủ"});
     }
+
+    // Kiểm tra email phải có đuôi @hcmut.edu.vn
+    if (!email_dk.endsWith('@hcmut.edu.vn')) {
+        return res.status(400).json({ 
+            message: 'Email phải có đuôi @hcmut.edu.vn để đăng ký làm mentor'
+        });
+    }
+
     if (gpa>4||gpa<0){
         return res.status(400).json({ 
             message: 'Điểm GPA không hợp lệ (0.00 đến 4.00)' 
         });
     }
     try {
-        console.log('hi')
+        // Kiểm tra email có trong hệ thống SSO không
+        const [ssoRows] = await pool.execute(
+            'SELECT * FROM data_sso WHERE Email = ? AND Status = ?',
+            [email_dk, 'active']
+        );
+
+        if (ssoRows.length === 0) {
+            return res.status(403).json({ 
+                message: 'Email không tồn tại trong hệ thống HCMUT hoặc đã bị vô hiệu hóa'
+            });
+        }
+
+        const ssoData = ssoRows[0];
+
+        // Kiểm tra role có phù hợp để làm mentor không
+        const validMentorRoles = ['giang_vien', 'nghien_cuu_sinh', 'sinh_vien', 'sinh_vien_sau_dh'];
+        if (!validMentorRoles.includes(ssoData.Role_Type)) {
+            return res.status(403).json({
+                message: 'Bạn không đủ điều kiện đăng ký làm mentor với vai trò hiện tại'
+            });
+        }
+
+        // Nếu là sinh viên thì phải từ năm 2 trở lên
+        if (ssoData.Role_Type === 'sinh_vien') {
+            const validYears = ['nam_2', 'nam_3', 'nam_4', 'nam_5'];
+            if (!validYears.includes(ssoData.Year_Study)) {
+                return res.status(403).json({
+                    message: 'Sinh viên phải từ năm 2 trở lên mới có thể đăng ký làm mentor'
+                });
+            }
+        }
+
+        console.log('SSO validation passed')
         const hashedPassword = await bcrypt.hash(pass_dk, saltRounds);
         const userId = await generateUniqueApplicationID();
         await pool.execute(
