@@ -53,9 +53,20 @@ const generateUniqueUserID = async () => {
 exports.register = async (req, res) => {
     const { name, email_dk, pass_dk, gender, birthday } = req.body;
     let { phone } = req.body;
+    if (name.trim().length > 50) {
+        return res.status(400).json({
+            message: "Họ tên không được vượt quá 50 ký tự."
+        });
+    }
+    if (pass_dk.trim().length > 255) {
+        return res.status(400).json({
+            message: "Mật khẩu không được vượt quá 255 ký tự."
+        });
+    }
     if (!name || !email_dk || !pass_dk || !phone || !gender || !birthday){
         return res.status(400).json({ message: "Vui lòng điền đủ"});
     }
+    console.log(name.trim().length)
     if (!email_dk.endsWith('@hcmut.edu.vn')) {
         return res.status(400).json({ 
             message: 'Email phải có đuôi @hcmut.edu.vn để đăng ký'
@@ -143,6 +154,16 @@ exports.register = async (req, res) => {
 exports.registermentor = async (req, res) => {
     const { name, email_dk, pass_dk, gender, birthday, job, specialized } = req.body;
     let { phone, gpa, yearstudy } = req.body;
+    if (name.trim().length > 50) {
+        return res.status(400).json({
+            message: "Họ tên không được vượt quá 50 ký tự."
+        });
+    }
+    if (pass_dk.trim().length > 255) {
+        return res.status(400).json({
+            message: "Mật khẩu không được vượt quá 255 ký tự."
+        });
+    }
     if (!name || !email_dk || !pass_dk || !phone || !gender || !birthday || !job || !specialized ){
         return res.status(400).json({ message: "Vui lòng điền đủ"});
     }

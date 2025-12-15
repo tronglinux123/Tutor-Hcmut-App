@@ -7,11 +7,13 @@ CREATE TABLE `data_sso` (
   `Role_Type` ENUM('sinh_vien', 'giang_vien', 'nghien_cuu_sinh', 'sinh_vien_sau_dh') NOT NULL,
   `FacultyID` INT,
   `Year_Study` ENUM('nam_1', 'nam_2', 'nam_3', 'nam_4', 'nam_5', 'none') DEFAULT 'none',
-  `Status` ENUM('active', 'inactive') DEFAULT 'active',
+  -- `Status` ENUM('active', 'inactive') DEFAULT 'active',
   CONSTRAINT `CHK_Email_HCMUT` CHECK (`Email` LIKE '%@hcmut.edu.vn')
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `data_sso` (`ssoID`, `FullName`, `Email`, `Role_Type`, `FacultyID`, `Year_Study`, `Status`) VALUES
+('2361001', 'Trần Văn Nam', '2361001@hcmut.edu.vn', 'sinh_vien', 1, 'nam_1', 'active');
+('2321001', 'Trần Văn Trọng', '2321001@hcmut.edu.vn', 'sinh_vien', 1, 'nam_1', 'active');
 -- Sinh viên năm 1 - Khoa Khoa học máy tính 
 ('2311001', 'Trần Văn Hùng', '2311001@hcmut.edu.vn', 'sinh_vien', 1, 'nam_1', 'active'),
 ('2311002', 'Lê Thị Linh', '2311002@hcmut.edu.vn', 'sinh_vien', 1, 'nam_1', 'active'),

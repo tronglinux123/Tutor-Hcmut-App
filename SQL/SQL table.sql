@@ -246,7 +246,7 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 SELECT * FROM user
-DELETE FROM user WHERE FullName = 'mentee1';
+DELETE FROM user WHERE UserID = '2311955';
 
 
 

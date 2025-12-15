@@ -18,6 +18,7 @@ function User_management() {
   const outbutton = () => {
     setMove(false)
     setActiveTab('inforuser')
+    setSelectedUser(null)
   }
   const normalizeDay = (day) => {
       if (!day) return ''; 
